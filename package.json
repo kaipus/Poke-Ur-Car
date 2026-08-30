@@ -1,0 +1,14 @@
+{
+  "name": "poke-ur-car",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recommends 2026 new cars sold in the USA based on your favorite Pokemon, ZIP code and budget ceiling.",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node test/engine.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

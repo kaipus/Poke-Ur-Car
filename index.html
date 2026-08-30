@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poké-Ur-Car — your first new car, picked by your favorite Pokémon</title>
+<meta name="description" content="Tell us your favorite Pokémon, your ZIP code and your budget ceiling. Get 2026 new cars sold in the USA that actually suit you.">
+<link rel="preconnect" href="https://pokeapi.co">
+<link rel="preconnect" href="https://raw.githubusercontent.com">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23ee2b3b'/><path d='M4 50h92a46 46 0 0 1-92 0z' fill='%23f7f7f7'/><circle cx='50' cy='50' r='15' fill='%23fff' stroke='%23222' stroke-width='6'/></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="pokeball" aria-hidden="true"></span>
+      <div>
+        <h1>Poké-Ur-Car</h1>
+        <p class="tagline">Your first new car, chosen by your favorite Pokémon.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <form id="form" class="card form" novalidate>
+
+    <!-- ---------- Pokémon party ---------- -->
+    <section class="field">
+      <label for="mon-input">
+        <span class="step">1</span>
+        Your favorite Pokémon
+        <span class="hint">Add up to 6 — like a party. The more you add, the more blended the result.</span>
+      </label>
+
+      <div class="party" id="party" aria-live="polite"></div>
+
+      <div class="combo">
+        <input
+          id="mon-input"
+          type="text"
+          placeholder="Start typing… e.g. charizard, eevee, snorlax"
+          autocomplete="off"
+          spellcheck="false"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="suggest"
+          aria-autocomplete="list">
+        <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+      </div>
+
+      <div class="quick-picks" id="quick-picks">
+        <span class="quick-label">Popular:</span>
+      </div>
+      <p class="error" id="mon-error" hidden></p>
+    </section>
+
+    <div class="row">
+
+      <!-- ---------- ZIP ---------- -->
+      <section class="field">
+        <label for="zip">
+          <span class="step">2</span>
+          ZIP code
+          <span class="hint">Sets climate, charging network and local market.</span>
+        </label>
+        <input id="zip" type="text" inputmode="numeric" maxlength="5"
+               placeholder="90210" autocomplete="postal-code">
+        <p class="note" id="zip-note"></p>
+      </section>
+
+      <!-- ---------- Budget ---------- -->
+      <section class="field">
+        <label for="budget">
+          <span class="step">3</span>
+          Budget ceiling
+          <span class="hint">Max sticker price (MSRP), before tax and fees.</span>
+        </label>
+        <div class="money">
+          <span class="dollar">$</span>
+          <input id="budget" type="number" min="15000" max="120000" step="500" value="30000">
+        </div>
+        <input id="budget-range" class="range" type="range"
+               min="18000" max="80000" step="500" value="30000"
+               aria-label="Budget ceiling slider">
+        <p class="note" id="budget-note"></p>
+      </section>
+
+      <!-- ---------- Count ---------- -->
+      <section class="field narrow">
+        <label for="count">
+          <span class="step">4</span>
+          How many cars?
+          <span class="hint">Default is 3.</span>
+        </label>
+        <input id="count" type="number" min="1" max="10" step="1" value="3">
+      </section>
+
+    </div>
+
+    <button type="submit" class="go" id="go">
+      <span class="pokeball small" aria-hidden="true"></span>
+      Find my car
+    </button>
+  </form>
+
+  <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+  <section id="results" class="results" hidden>
+    <div class="summary card" id="summary"></div>
+    <div id="cards" class="cards"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer wrap">
+  <p>
+    <strong>How this works.</strong> Each Pokémon is reduced to a ten-axis
+    personality vector from its types, base stats and physical size, then matched
+    against 2026 model-year vehicles sold new in the USA.
+  </p>
+  <p>
+    <strong>About “availability.”</strong> No free public API exposes live dealer
+    inventory, so availability here is <em>modeled</em> from documented regional
+    patterns — winter severity, public fast-charging density, pickup market share
+    and urban density by state. It tells you what tends to suit and sell in your
+    area; it is not a stock check. Always confirm with a dealer.
+  </p>
+  <p>
+    Prices are approximate starting MSRPs for base trims as of
+    <span id="data-as-of"></span>, excluding destination charges, taxes and fees.
+    Payment estimates assume 10% down, 60 months at 7.5% APR — your actual rate as
+    a first-time buyer with thin credit will likely be higher.
+  </p>
+  <p class="fine">
+    Pokémon data from <a href="https://pokeapi.co" rel="noopener">PokéAPI</a>.
+    Pokémon is a trademark of Nintendo / Creatures Inc. / GAME FREAK inc.
+    This is an unaffiliated fan project. Not financial advice.
+  </p>
+</footer>
+
+<script src="src/pokemon.js"></script>
+<script src="src/cars.js"></script>
+<script src="src/geo.js"></script>
+<script src="src/recommend.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
